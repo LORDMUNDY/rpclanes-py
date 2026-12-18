@@ -1,0 +1,16 @@
+name: feature request
+description: suggest a change or an addition
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: problem
+      description: what are you trying to do, and what gets in the way
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: proposal
+      description: the change you have in mind, and alternatives you considered

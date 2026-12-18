@@ -1,0 +1,26 @@
+name: bug report
+description: something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: what happened
+      description: what you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: minimal reproduction
+      description: the smallest code that shows the problem
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: versions
+      placeholder: rpclanes 1.0.0, python 3.13, macos 15
+    validations:
+      required: true
