@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rpclanes"
+version = "1.0.0"
+description = "JSON-RPC client that spreads calls across endpoints with per method rate limits and throttle aware retries. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "LORD MUNDY" }]
+keywords = ["json-rpc", "rpc", "rate-limit", "token-bucket", "throttling", "retry", "asyncio"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/LORDMUNDY/rpclanes-py"
+Issues = "https://github.com/LORDMUNDY/rpclanes-py/issues"
+Changelog = "https://github.com/LORDMUNDY/rpclanes-py/blob/main/CHANGELOG.md"
+
+[tool.setuptools.package-data]
+rpclanes = ["py.typed"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
