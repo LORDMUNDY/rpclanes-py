@@ -1,0 +1,50 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: test (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install coverage
+      - run: coverage run -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: src
+      - run: coverage report
+      - run: python examples/simulated.py
+        env:
+          PYTHONPATH: src
+  lint:
+    name: lint and types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install mypy ruff
+      - run: ruff check src tests examples
+      - run: ruff format --check src tests examples
+      - run: mypy --strict src tests
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install build
+      - run: python -m build
+      - run: pip install dist/*.whl && cd /tmp && python -c "import rpclanes; print(rpclanes.__version__)"
